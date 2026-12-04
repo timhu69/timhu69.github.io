@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed in · The Tim Hu Media Conglomerate</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body><main><header><img src="icon.png" alt=""><a href="index.html">The Tim Hu Media Conglomerate</a></header>
+<h1>Almost done</h1>
+<div class="card">
+<p id="msg">Copy the full address below and paste it into the Terminal window that asked for it.</p>
+<span class="url" id="u"></span>
+<button id="b">Copy address</button>
+</div>
+<p class="muted">This page sends nothing anywhere: the code in the address is read only by the Terminal command on your own computer, and expires in a few minutes.</p>
+<script>
+const u = location.href, q = new URLSearchParams(location.search);
+document.getElementById('u').textContent = u;
+if (q.get('error')) document.getElementById('msg').textContent = 'TikTok returned an error: ' + q.get('error') + '. Close this page and run the sign-in again.';
+document.getElementById('b').onclick = () => navigator.clipboard.writeText(u).then(() => document.getElementById('b').textContent = 'Copied');
+</script>
+<footer><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="https://beacons.ai/timohu">Links</a><br>© 2026 Tim Hu</footer></main></body></html>
